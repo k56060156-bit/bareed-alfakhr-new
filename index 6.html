@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بريد الفخر – لكل بطل رسالة 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2d42;--pri:#6c5ce7;--sun:#ffd166;--pink:#ff6b9d;--mint:#2ec4b6;--bg:#fff8ec;--line:#eadfc8}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Cairo,system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:'Baloo Bhaijaan 2',Cairo,sans-serif;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;padding:.65rem 1.1rem;background:var(--pri);color:#fff;font-weight:700;min-height:44px;touch-action:manipulation}
+button.alt{background:#fff;color:var(--ink);border:2px solid var(--line)}button.red{background:var(--pink)}button.sun{background:var(--sun);color:var(--ink)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input,select,textarea{width:100%;padding:.7rem .9rem;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:1rem}
+textarea{min-height:110px;resize:vertical}
+.wrap{max-width:900px;margin:0 auto;padding:1rem}
+.hero{text-align:center;color:#fff;padding:2.2rem 1rem 3.2rem;background:linear-gradient(135deg,var(--pri),var(--mint));border-radius:0 0 40px 40px}
+.hero h1{font-size:clamp(2.6rem,10vw,4.4rem);color:var(--sun);text-shadow:0 3px 0 #0003}.hero p{margin:.4rem 0 0;font-size:1.2rem}
+.classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:-1.6rem 0 1rem}
+.cl{background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:22px;padding:1rem;font-family:'Baloo Bhaijaan 2';font-size:1.4rem;box-shadow:0 6px 0 var(--line)}
+.cl.on{background:var(--sun);border-color:var(--sun);box-shadow:0 6px 0 #e0b24a}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.6rem;margin-top:.8rem}
+.names button{background:#e9e6ff;color:var(--ink);font-size:1.05rem;border-radius:16px}
+.note{color:#6b7280;text-align:center;padding:1rem}.bar{display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.foot{text-align:center;padding:1.5rem}.foot a{color:#6b7280;font-size:.85rem}
+#netbar{display:none;position:sticky;top:0;z-index:80;background:var(--pink);color:#fff;text-align:center;padding:.6rem;font-weight:700}
+.panel{background:#fff;border:2px solid var(--line);border-radius:18px;padding:1rem;margin:1rem 0}
+.row{display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.6rem 0;border-bottom:1px dashed var(--line)}.row:last-child{border:0}
+.row .b{display:flex;gap:.4rem;flex-wrap:wrap}.row button{padding:.35rem .8rem;min-height:38px}
+.tag{font-size:.8rem;background:#e9e6ff;border-radius:8px;padding:.1rem .5rem;margin-inline-start:.3rem}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}.chip{background:#fff;color:var(--ink);border:2px solid var(--line)}.chip.on{background:var(--sun);border-color:var(--sun)}
+.modal{position:fixed;inset:0;background:#0008;z-index:90;display:none;align-items:center;justify-content:center;padding:1rem}.modal.show{display:flex}
+.box{background:#fff;border-radius:18px;padding:1.2rem;width:min(520px,100%);max-height:92dvh;overflow:auto;display:grid;gap:.6rem}label{font-weight:700}
+#toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:#fff;padding:.6rem 1rem;border-radius:12px;z-index:99;display:none}
+/* مشهد الظرف */
+.ov{position:fixed;inset:0;z-index:50;display:none;overflow:auto;background:radial-gradient(circle at 50% 25%,#8c7bff,#3b2f9e)}
+.ov.show{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100dvh;padding:4rem 0 1rem}
+.tools{position:fixed;top:calc(env(safe-area-inset-top) + 10px);inset-inline:10px;display:flex;gap:.5rem;z-index:60;flex-wrap:wrap}
+.tools button{background:#fff3;padding:.4rem .8rem;min-height:40px}
+.hint{color:#fff;font-family:'Baloo Bhaijaan 2';font-size:1.7rem;margin:1rem;text-align:center}
+.scene{perspective:900px}
+.env{position:relative;width:min(80vw,340px);height:min(54vw,230px);background:none;border:0;padding:0;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-1deg)}}
+.env i{position:absolute;display:block}
+.eb{inset:0;background:#e8a317;border-radius:14px}
+.el{inset:8% 6% auto;height:80%;background:#fff;border-radius:8px;z-index:2;transition:transform .8s .5s ease}
+.ef{inset:0;z-index:3;border-radius:14px;background:#ffd776;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.ef:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 49%,#f6b73c 50%) 0 0/50% 100% no-repeat,linear-gradient(225deg,transparent 49%,#f9c85c 50%) 100% 0/50% 100% no-repeat}
+.ep{top:0;inset-inline:0;height:58%;z-index:4;background:var(--pink);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease}
+.es{top:46%;left:50%;transform:translate(-50%,-50%);z-index:5;font-size:2rem;font-style:normal;transition:opacity .3s}
+.en{bottom:12%;inset-inline:0;text-align:center;z-index:4;font-family:'Baloo Bhaijaan 2';font-size:1.5rem;font-style:normal}
+.env.open{animation:none}.env.open .ep{transform:rotateX(180deg);z-index:1}.env.open .es{opacity:0}.env.open .el{transform:translateY(-60%)}
+.card{display:none;width:min(92vw,560px);background:#fffdf6;border-radius:24px;padding:1.6rem 1.4rem;text-align:center;border:6px solid var(--sun);box-shadow:0 20px 50px #0006}
+.card.show,.cert.show{display:block;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}@keyframes pop{from{transform:scale(.4) translateY(80px);opacity:0}}
+.card h2{color:var(--pri);font-size:1.8rem}.msg{font-size:1.6rem;line-height:1.9;margin:.8rem 0;white-space:pre-wrap;font-weight:600}.end{font-family:'Baloo Bhaijaan 2';font-size:1.6rem;color:var(--pink)}
+.cert{display:none;width:min(92vw,640px);margin:1.2rem 0 0;background:#fffdf6;border:10px double #c28b00;padding:1.6rem;text-align:center}
+.cert h2{font-size:2.2rem;color:#c28b00}.cn{font-family:'Baloo Bhaijaan 2';font-size:2.4rem;color:var(--pri);margin:.4rem 0}.cert p{font-size:1.25rem;line-height:1.9;white-space:pre-wrap;margin:.3rem 0}
+.acts{display:none;margin:1rem 0}.acts.show{display:flex;flex-direction:column;align-items:center;gap:.6rem}.pdfnote{color:#fff;font-size:.95rem;text-align:center;max-width:320px;display:none}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+.fl{position:fixed;pointer-events:none;z-index:65}
+.bal{bottom:-120px;width:48px;height:62px;border-radius:50% 50% 48% 48%;animation:up var(--d) ease-in forwards}
+.bal:after{content:"";position:absolute;top:100%;left:50%;width:2px;height:40px;background:#fff8}@keyframes up{to{transform:translateY(-125vh) translateX(var(--x))}}
+.sp{font-size:1.6rem;animation:tw 1.8s ease-out forwards}@keyframes tw{0%{transform:scale(0)}40%{transform:scale(1.3)}100%{transform:scale(0) translateY(-30px)}}
+.calm *{animation-duration:.01s!important;transition-duration:.01s!important}.calm .fl,.calm canvas{display:none}
+@media (prefers-reduced-motion:reduce){.env{animation:none}}
+#pa{display:none}
+@media print{
+ html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+ body>*:not(#pa){display:none!important}
+ #pa{display:block!important}
+ .pcert{border:10px double #c28b00;padding:2rem 1.5rem;text-align:center;color:#2b2d42;background:#fffdf6;-webkit-print-color-adjust:exact;print-color-adjust:exact;page-break-inside:avoid}
+ .pcert h2{font-family:'Baloo Bhaijaan 2',Cairo,sans-serif;font-size:2.6rem;color:#c28b00;margin:0 0 .6rem}
+ .pcert .cn{font-family:'Baloo Bhaijaan 2',Cairo,sans-serif;font-size:2.8rem;color:#6c5ce7;margin:.5rem 0}
+ .pcert p{font-size:1.4rem;line-height:1.9;white-space:pre-wrap;margin:.4rem 0}
+ @page{size:A4 landscape;margin:12mm}
+}
+</style>
+</head>
+<body>
+<div id="toast" role="status"></div>
+<div id="netbar">تعذّر الاتصال بقاعدة البيانات. تأكد من الإنترنت وافتح الرابط المنشور للمنصة (وليس معاينة الملف).</div>
+<div id="setup" class="wrap" style="display:none"><div class="panel"><b>ضعي إعدادات Firebase في ملف index.html (انظري README.md)</b></div></div>
+
+<main id="home">
+ <header class="hero"><h1>بريد الفخر</h1><p>لكل بطل رسالة 💌</p></header>
+ <div class="wrap">
+  <div class="classes" id="classes"></div>
+  <section id="finder" style="display:none"><label for="q" style="display:block;text-align:center;font-size:1.1rem">ابحث عن اسمك ثم اضغط عليه</label>
+   <input id="q" type="search" placeholder="اكتب اسمك…" autocomplete="off"><div class="names" id="names"></div></section>
+ </div>
+ <div class="foot"><a href="#teacher">دخول المعلمة</a></div>
+</main>
+
+<section id="tview" style="display:none"><div class="wrap">
+ <div class="bar"><h2>لوحة المعلمة</h2><div><button class="alt" id="home-btn">الصفحة الرئيسية</button> <button class="alt" id="logout" style="display:none">تسجيل الخروج</button></div></div>
+ <form id="login" class="panel" style="display:grid;gap:.6rem"><label>البريد الإلكتروني<input id="em" type="email" autocomplete="username" required></label><label>كلمة المرور<input id="pw" type="password" autocomplete="current-password" required></label><button>تسجيل الدخول</button><div id="lerr" style="color:var(--pink)" role="alert"></div></form>
+ <div id="admin" style="display:none">
+  <div class="panel"><div class="bar"><h3>الطلاب <span class="tag" id="cnt"></span></h3><button id="sadd">+ إضافة طالب</button></div>
+   <div class="chips" id="tfilter"></div><input id="sq" type="search" placeholder="ابحثي بالاسم…"><div id="slist"></div></div>
+  <div class="panel"><div class="bar"><h3>قوالب الرسائل</h3><button class="sun" id="tadd">+ قالب جديد</button></div>
+   <p class="note" style="text-align:start;padding:.3rem 0">اكتبي <b>{الاسم}</b> داخل النص ليُستبدل باسم الطالب تلقائيًا.</p><div id="tlist"></div></div>
+ </div>
+</div></section>
+
+<div class="modal" id="ms"><form class="box"><h3 id="mst"></h3><label>اسم الطالب<input id="sn" required></label><label>الفصل<select id="sc"></select></label><div class="bar"><button>حفظ</button><button type="button" class="alt" data-x>إلغاء</button></div></form></div>
+<div class="modal" id="mt"><form class="box"><h3 id="mtt"></h3><label>عنوان القالب<input id="tt" required></label><label>نص القالب<textarea id="tx" required></textarea></label><div class="bar"><button>حفظ</button><button type="button" class="alt" data-x>إلغاء</button></div></form></div>
+<div class="modal" id="mm"><form class="box"><h3 id="mmt"></h3><label>اختيار من القوالب<select id="mp"></select></label><label>رسالة الفخر<textarea id="mx" required></textarea></label>
+ <label><input type="checkbox" id="mc" style="width:auto"> إضافة شهادة تقدير</label><label>نص الشهادة<textarea id="mct" style="min-height:80px"></textarea></label>
+ <div class="bar"><button>حفظ الرسالة</button><button type="button" class="red" id="mdel">حذف الرسالة</button><button type="button" class="alt" data-x>إلغاء</button></div></form></div>
+
+<div class="ov" id="ov">
+ <div class="tools"><button id="back">← رجوع</button><button id="snd" aria-pressed="true">🔊 الصوت</button><button id="mot" aria-pressed="true">✨ الحركة</button><button id="again">↻ إعادة</button></div>
+ <div class="hint" id="hint">لديك رسالة فخر خاصة!</div>
+ <div class="scene"><button class="env" id="env" aria-label="افتح الظرف"><i class="eb"></i><i class="el"></i><i class="ef"></i><i class="ep"></i><i class="es">⭐</i><i class="en" id="en"></i></button></div>
+ <div class="card" id="card"><h2 id="hi"></h2><div class="msg" id="msg"></div><div class="end">أنت بطل وتستحق الفخر 🏆</div></div>
+ <div class="cert" id="cert"><h2>شهادة تقدير</h2><p>تُمنح هذه الشهادة إلى البطل</p><div class="cn" id="cn"></div><p id="ct"></p></div>
+ <div class="acts" id="acts"><button class="sun" id="print" type="button">🖨️ طباعة / حفظ PDF</button><div class="pdfnote" id="pdfnote">لحفظ PDF على الآيفون أو الآيباد: من نافذة الطباعة اضغط زر المشاركة ثم «حفظ في الملفات».</div></div>
+</div>
+<canvas id="fx"></canvas>
+<div id="pa" aria-hidden="true"></div>
+
+<script>
+/* ===== الواجهة: لا تعتمد على تحميل Firebase، فتعمل حتى لو تعذّر الاتصال ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>String(s).replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").toLowerCase().trim();
+const TEACHER_UID="dabRBXaw51XCavxF2L33G1woGD72";
+const CLASSES=["الصف الثاني ١","الصف الثاني ٢","الصف الثاني ٣"];
+const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2800)};
+let FB=null,db=null,auth=null,started=false,unsub=[];
+const need=n=>(...a)=>{if(!FB){const e=new Error("sdk");e.code="لا يوجد اتصال بقاعدة البيانات";throw e}return FB[n](...a)};
+const collection=need("collection"),doc=need("doc"),onSnapshot=need("onSnapshot"),addDoc=need("addDoc"),setDoc=need("setDoc"),getDoc=need("getDoc"),updateDoc=need("updateDoc"),deleteDoc=need("deleteDoc"),serverTimestamp=need("serverTimestamp"),onAuthStateChanged=need("onAuthStateChanged"),signInWithEmailAndPassword=need("signInWithEmailAndPassword"),signOut=need("signOut");
+let S=[],T=[],M={},cls=null,tcls="الكل",isT=false,mid=null,sid=null,tid=null;
+const open=id=>$(id).classList.add("show");
+document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>b.closest(".modal").classList.remove("show"));
+const route=()=>{const t=location.hash==="#teacher";$("#home").style.display=t?"none":"";$("#tview").style.display=t?"":"none"};
+addEventListener("hashchange",route);route();$("#home-btn").onclick=()=>{location.hash=""};
+
+/* --- واجهة الطالب --- */
+$("#classes").innerHTML=CLASSES.map(c=>`<button class="cl" data-c="${c}">${c}</button>`).join("");
+$("#classes").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cls=b.dataset.c;$("#finder").style.display="";$("#q").value="";drawNames();$("#q").focus()};
+$("#q").oninput=drawNames;
+function drawNames(){document.querySelectorAll("#classes .cl").forEach(b=>b.classList.toggle("on",b.dataset.c===cls));
+ const q=norm($("#q").value),l=S.filter(s=>s.cls===cls&&norm(s.name).includes(q));
+ $("#names").innerHTML=l.length?l.map(s=>`<button data-id="${s.id}">${esc(s.name)}</button>`).join(""):`<div class="note">${S.length?"لا توجد أسماء مطابقة":"لا توجد أسماء بعد"}</div>`}
+$("#names").onclick=async e=>{const id=e.target.dataset.id;if(!id)return;audio();const s=S.find(x=>x.id===id);
+ try{const m=await getDoc(doc(db,"messages",id));if(!m.exists()){toast("لم تصلك رسالة بعد، تابع معنا قريبًا 💛");return}openEnv(s,m.data())}
+ catch(err){toast("تعذّر فتح الرسالة، تأكد من الإنترنت")}};
+
+/* --- الصوت (مؤثرات مولّدة برمجيًا، بلا حقوق نشر) --- */
+let ac,sndOn=true,motOn=!matchMedia("(prefers-reduced-motion:reduce)").matches;
+function audio(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}ac&&ac.state==="suspended"&&ac.resume()}
+function tone(f,t0,d,ty,v){if(!ac||!sndOn)return;const o=ac.createOscillator(),g=ac.createGain();o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(v||.15,ac.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t0+d);o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+t0);o.stop(ac.currentTime+t0+d)}
+const sfx={show:()=>{tone(660,0,.15);tone(880,.12,.2)},open:()=>{tone(300,0,.25,"triangle");tone(500,.1,.3,"triangle")},win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.1,.4,"triangle",.14))};
+$("#snd").onclick=e=>{sndOn=!sndOn;e.target.textContent=sndOn?"🔊 الصوت":"🔇 الصوت";e.target.setAttribute("aria-pressed",sndOn)};
+$("#mot").onclick=e=>{motOn=!motOn;$("#ov").classList.toggle("calm",!motOn);e.target.textContent=motOn?"✨ الحركة":"⏸ الحركة";e.target.setAttribute("aria-pressed",motOn)};
+
+/* --- المؤثرات --- */
+const cv=$("#fx"),cx=cv.getContext("2d");let ps=[],raf=0;
+const fit=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio};addEventListener("resize",fit);fit();
+function confetti(n){const cs=["#ff6b9d","#ffd166","#2ec4b6","#6c5ce7","#4dabf7"];for(let i=0;i<n;i++)ps.push({x:Math.random()*cv.width,y:-Math.random()*200,vx:(Math.random()-.5)*4,vy:3+Math.random()*5,s:8+Math.random()*8,r:Math.random()*6,c:cs[i%5]});if(!raf)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);ps=ps.filter(p=>p.y<cv.height+30);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=.1;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s*devicePixelRatio/1.4,p.s*devicePixelRatio/3);cx.restore()});raf=ps.length?requestAnimationFrame(loop):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+function floaters(){const cs=["#ff6b9d","#ffd166","#4dabf7","#2ec4b6","#a29bfe"];
+ for(let i=0;i<12;i++){const b=document.createElement("div");b.className="fl bal";b.style.cssText=`left:${5+Math.random()*88}vw;background:${cs[i%5]};--d:${3+Math.random()*2.5}s;--x:${(Math.random()-.5)*80}px;animation-delay:${Math.random()*.8}s`;document.body.appendChild(b);setTimeout(()=>b.remove(),6500)}
+ for(let i=0;i<16;i++){const s=document.createElement("div");s.className="fl sp";s.textContent=["⭐","✨","💛","❤️"][i%4];s.style.cssText=`left:${Math.random()*92}vw;top:${10+Math.random()*70}vh;animation-delay:${Math.random()*1.2}s`;document.body.appendChild(s);setTimeout(()=>s.remove(),3600)}}
+
+/* --- مشهد الظرف --- */
+let cur=null,tm=[];
+const later=(f,ms)=>tm.push(setTimeout(f,ms));
+function resetEnv(){tm.forEach(clearTimeout);tm=[];["#card","#cert","#acts"].forEach(s=>$(s).classList.remove("show"));$("#env").classList.remove("open");$("#env").style.display="";$("#hint").style.display=""}
+function openEnv(s,m){cur={s,m};$("#ov").classList.add("show");$("#ov").classList.toggle("calm",!motOn);document.body.style.overflow="hidden";$("#en").textContent=s.name;resetEnv();sfx.show()}
+$("#env").onclick=()=>{const b=$("#env");if(b.classList.contains("open"))return;audio();const {s,m}=cur;b.classList.add("open");$("#hint").style.display="none";sfx.open();
+ later(()=>{b.style.display="none";$("#hi").textContent="يا "+s.name+" 🌟";$("#msg").textContent=(m.text||"").split("{الاسم}").join(s.name);$("#card").classList.add("show");sfx.win();if(motOn){confetti(110);floaters()}},1500);
+ if(m.certOn)later(()=>{$("#cn").textContent=s.name;$("#ct").textContent=(m.certText||"").split("{الاسم}").join(s.name);$("#cert").classList.add("show");later(()=>$("#acts").classList.add("show"),700)},2700)};
+$("#again").onclick=()=>{audio();resetEnv();sfx.show()};
+$("#back").onclick=()=>{tm.forEach(clearTimeout);tm=[];$("#ov").classList.remove("show");document.body.style.overflow="";cur=null};
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+if(isIOS)$("#pdfnote").style.display="block";
+$("#print").onclick=()=>{if(!cur||!cur.m.certOn){toast("لا توجد شهادة لهذه الرسالة");return}
+ $("#pa").innerHTML='<div class="pcert"><h2>شهادة تقدير</h2><p>تُمنح هذه الشهادة إلى البطل</p><div class="cn">'+esc($("#cn").textContent)+'</div><p>'+esc($("#ct").textContent)+'</p></div>';
+ try{window.print()}catch(e){toast("افتح قائمة المشاركة في المتصفح ثم اختر «طباعة»")}};
+
+/* --- لوحة المعلمة --- */
+$("#login").onsubmit=async e=>{e.preventDefault();$("#lerr").textContent="";try{await signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value)}catch(err){$("#lerr").textContent=FB?"بيانات الدخول غير صحيحة":"لا يوجد اتصال بقاعدة البيانات، تأكدي من الإنترنت وحاولي لاحقًا"}};
+$("#logout").onclick=()=>signOut(auth);
+function startAuth(){onAuthStateChanged(auth,u=>{if(u&&u.uid!==TEACHER_UID){signOut(auth);$("#lerr").textContent="هذا الحساب ليس حساب المعلمة";u=null}
+ isT=!!u;$("#login").style.display=u?"none":"grid";$("#admin").style.display=u?"":"none";$("#logout").style.display=u?"":"none";unsub.forEach(f=>f());unsub=[];
+ if(u){const er=e=>toast("لا تملكين صلاحية: "+e.code);
+  unsub.push(onSnapshot(collection(db,"templates"),s=>{T=s.docs.map(d=>({id:d.id,...d.data()}));drawT()},er),
+   onSnapshot(collection(db,"messages"),s=>{M={};s.docs.forEach(d=>M[d.id]=d.data());drawA()},er))}})}
+function startStudents(){onSnapshot(collection(db,"students"),s=>{S=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.name.localeCompare(b.name,"ar"));drawNames();drawA()},e=>toast("تعذّر تحميل الأسماء: "+e.code))}
+$("#sc").innerHTML=CLASSES.map(c=>`<option>${c}</option>`).join("");
+$("#tfilter").innerHTML=["الكل",...CLASSES].map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join("");
+$("#tfilter").onclick=e=>{if(e.target.dataset.c){tcls=e.target.dataset.c;drawA()}};$("#sq").oninput=drawA;
+function drawA(){if(!isT)return;document.querySelectorAll("#tfilter .chip").forEach(b=>b.classList.toggle("on",b.dataset.c===tcls));
+ const q=norm($("#sq").value),l=S.filter(s=>(tcls==="الكل"||s.cls===tcls)&&norm(s.name).includes(q));$("#cnt").textContent=S.length+" طالب";
+ $("#slist").innerHTML=l.length?l.map(s=>`<div class="row"><div>${esc(s.name)}<span class="tag">${esc(s.cls)}</span>${M[s.id]?`<span class="tag">💌 رسالة${M[s.id].certOn?" + 🏅":""}</span>`:""}</div><div class="b"><button data-a="m" data-id="${s.id}">الرسالة</button><button class="alt" data-a="e" data-id="${s.id}">تعديل</button><button class="red" data-a="d" data-id="${s.id}">حذف</button></div></div>`).join(""):`<div class="note">لا يوجد طلاب بعد. اضغطي «إضافة طالب».</div>`}
+$("#sadd").onclick=()=>{sid=null;$("#mst").textContent="إضافة طالب";$("#sn").value="";$("#sc").value=tcls==="الكل"?CLASSES[0]:tcls;open("#ms");$("#sn").focus()};
+$("#ms form").onsubmit=async e=>{e.preventDefault();const d={name:$("#sn").value.trim().replace(/\s+/g," "),cls:$("#sc").value};if(!d.name)return;
+ if(S.some(s=>s.id!==sid&&s.cls===d.cls&&norm(s.name)===norm(d.name))){toast("يوجد طالب بنفس الاسم في هذا الفصل، أضيفي ما يميّزه");return}
+ try{sid?await updateDoc(doc(db,"students",sid),d):await addDoc(collection(db,"students"),{...d,createdAt:serverTimestamp()});$("#ms").classList.remove("show");toast("تم الحفظ ✔")}catch(er){toast("تعذّر الحفظ: "+er.code)}};
+$("#slist").onclick=async e=>{const {a,id}=e.target.dataset;if(!a)return;const s=S.find(x=>x.id===id);
+ if(a==="e"){sid=id;$("#mst").textContent="تعديل الطالب";$("#sn").value=s.name;$("#sc").value=s.cls;open("#ms")}
+ if(a==="d"&&confirm("حذف الطالب «"+s.name+"» ورسالته نهائيًا؟")){try{await deleteDoc(doc(db,"messages",id));await deleteDoc(doc(db,"students",id));toast("تم الحذف")}catch(er){toast("تعذّر الحذف: "+er.code)}}
+ if(a==="m"){mid=id;const m=M[id]||{};$("#mmt").textContent="رسالة الفخر: "+s.name;$("#mx").value=m.text||"";$("#mc").checked=!!m.certOn;$("#mct").value=m.certText||"بمناسبة تميزك واجتهادك، نفخر بك ونتمنى لك دوام النجاح.";$("#mdel").style.display=m.text?"":"none";
+  $("#mp").innerHTML='<option value="">— اختاري قالبًا (اختياري) —</option>'+T.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join("");open("#mm")}};
+$("#mp").onchange=e=>{const t=T.find(x=>x.id===e.target.value);if(t)$("#mx").value=t.text};
+$("#mm form").onsubmit=async e=>{e.preventDefault();try{await setDoc(doc(db,"messages",mid),{text:$("#mx").value.trim(),certOn:$("#mc").checked,certText:$("#mct").value.trim(),updatedAt:serverTimestamp()});$("#mm").classList.remove("show");toast("تم حفظ الرسالة 💌")}catch(er){toast("تعذّر الحفظ: "+er.code)}};
+$("#mdel").onclick=async()=>{if(confirm("حذف رسالة هذا الطالب؟")){try{await deleteDoc(doc(db,"messages",mid));$("#mm").classList.remove("show")}catch(er){toast("تعذّر الحذف: "+er.code)}}};
+function drawT(){$("#tlist").innerHTML=T.length?T.map(t=>`<div class="row"><div><b>${esc(t.title)}</b><div class="note" style="text-align:start;padding:0">${esc(t.text).slice(0,90)}</div></div><div class="b"><button class="alt" data-a="e" data-id="${t.id}">تعديل</button><button class="red" data-a="d" data-id="${t.id}">حذف</button></div></div>`).join(""):`<div class="note">لا توجد قوالب بعد.</div>`}
+$("#tadd").onclick=()=>{tid=null;$("#mtt").textContent="قالب جديد";$("#tt").value="";$("#tx").value="يا {الاسم}، نحن فخورون بك لأنك …";open("#mt")};
+$("#tlist").onclick=async e=>{const {a,id}=e.target.dataset;if(!a)return;const t=T.find(x=>x.id===id);
+ if(a==="e"){tid=id;$("#mtt").textContent="تعديل القالب";$("#tt").value=t.title;$("#tx").value=t.text;open("#mt")}
+ if(a==="d"&&confirm("حذف هذا القالب؟ (الرسائل المحفوظة لن تتأثر)")){try{await deleteDoc(doc(db,"templates",id))}catch(er){toast("تعذّر الحذف: "+er.code)}}};
+$("#mt form").onsubmit=async e=>{e.preventDefault();const d={title:$("#tt").value.trim(),text:$("#tx").value.trim()};try{tid?await updateDoc(doc(db,"templates",tid),d):await addDoc(collection(db,"templates"),d);$("#mt").classList.remove("show");toast("تم حفظ القالب ✔")}catch(er){toast("تعذّر الحفظ: "+er.code)}};
+
+/* --- ربط Firebase عند جاهزيته --- */
+function ready(){if(started||!window.FB)return;started=true;FB=window.FB;db=FB.db;auth=FB.auth;$("#netbar").style.display="none";startStudents();startAuth()}
+addEventListener("fbready",ready);ready();
+setTimeout(()=>{if(!FB)$("#netbar").style.display="block"},5000);
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {initializeFirestore,getFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,onSnapshot,addDoc,setDoc,getDoc,updateDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+// إعدادات مشروع Firebase (مفاتيح عامة وليست أسرارًا؛ الحماية في firestore.rules)
+const firebaseConfig={apiKey:"AIzaSyDe0xHgjWgu0oMtQkCtFj8g20IOOeiFTME",authDomain:"bareed-alfakhr-new.firebaseapp.com",projectId:"bareed-alfakhr-new",storageBucket:"bareed-alfakhr-new.firebasestorage.app",messagingSenderId:"988244536852",appId:"1:988244536852:web:96e4937a0bff5503ad8101"};
+if(firebaseConfig.apiKey.startsWith("PASTE")){document.querySelector("#setup").style.display="block"}
+const app=initializeApp(firebaseConfig);
+let db;try{db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch(e){db=getFirestore(app)}
+const auth=getAuth(app);
+window.FB={db,auth,collection,doc,onSnapshot,addDoc,setDoc,getDoc,updateDoc,deleteDoc,serverTimestamp,onAuthStateChanged,signInWithEmailAndPassword,signOut};
+window.dispatchEvent(new Event("fbready"));
+</script>
+</body>
+</html>
