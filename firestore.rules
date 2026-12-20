@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isTeacher() {
+      return request.auth != null && request.auth.uid == 'dabRBXaw51XCavxF2L33G1woGD72';
+    }
+    function validStudent() {
+      let d = request.resource.data;
+      return d.name is string && d.name.size() > 0 && d.name.size() <= 80
+        && d.cls in ['الصف الثاني ١', 'الصف الثاني ٢', 'الصف الثاني ٣'];
+    }
+    function validMessage() {
+      let d = request.resource.data;
+      return d.text is string && d.text.size() > 0 && d.text.size() <= 1500
+        && d.certOn is bool && d.certText is string && d.certText.size() <= 1500;
+    }
+    function validTemplate() {
+      let d = request.resource.data;
+      return d.title is string && d.title.size() > 0 && d.title.size() <= 100
+        && d.text is string && d.text.size() > 0 && d.text.size() <= 1500;
+    }
+    // الأسماء تُقرأ للجميع، والكتابة للمعلمة فقط
+    match /students/{id} {
+      allow read: if true;
+      allow create, update: if isTeacher() && validStudent();
+      allow delete: if isTeacher();
+    }
+    // الطالب يفتح رسالته بمعرّفها (قراءة فقط)، ولا يمكن سرد الرسائل
+    match /messages/{id} {
+      allow get: if true;
+      allow list: if isTeacher();
+      allow create, update: if isTeacher() && validMessage();
+      allow delete: if isTeacher();
+    }
+    // القوالب للمعلمة فقط
+    match /templates/{id} { allow read: if isTeacher(); allow create, update: if isTeacher() && validTemplate(); allow delete: if isTeacher(); }
+  }
+}
