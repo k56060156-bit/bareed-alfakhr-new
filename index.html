@@ -59,7 +59,7 @@ textarea{min-height:110px;resize:vertical}
 .card h2{color:var(--pri);font-size:1.8rem}.msg{font-size:1.6rem;line-height:1.9;margin:.8rem 0;white-space:pre-wrap;font-weight:600}.end{font-family:'Baloo Bhaijaan 2';font-size:1.6rem;color:var(--pink)}
 .cert{display:none;width:min(92vw,640px);margin:1.2rem 0 0;background:#fffdf6;border:10px double #c28b00;padding:1.6rem;text-align:center}
 .cert h2{font-size:2.2rem;color:#c28b00}.cn{font-family:'Baloo Bhaijaan 2';font-size:2.4rem;color:var(--pri);margin:.4rem 0}.cert p{font-size:1.25rem;line-height:1.9;white-space:pre-wrap;margin:.3rem 0}
-.acts{display:none;margin:1rem 0}.acts.show{display:flex;gap:.6rem}
+.acts{display:none;margin:1rem 0}.acts.show{display:flex;flex-direction:column;align-items:center;gap:.6rem}.pdfnote{color:#fff;font-size:.95rem;text-align:center;max-width:320px;display:none}
 canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
 .fl{position:fixed;pointer-events:none;z-index:65}
 .bal{bottom:-120px;width:48px;height:62px;border-radius:50% 50% 48% 48%;animation:up var(--d) ease-in forwards}
@@ -67,7 +67,17 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .sp{font-size:1.6rem;animation:tw 1.8s ease-out forwards}@keyframes tw{0%{transform:scale(0)}40%{transform:scale(1.3)}100%{transform:scale(0) translateY(-30px)}}
 .calm *{animation-duration:.01s!important;transition-duration:.01s!important}.calm .fl,.calm canvas{display:none}
 @media (prefers-reduced-motion:reduce){.env{animation:none}}
-@media print{body *{visibility:hidden}.printing .cert,.printing .cert *{visibility:visible}.printing .cert{display:block!important;position:absolute;inset:0;margin:0;animation:none;width:100%}@page{size:A4 landscape;margin:10mm}}
+#pa{display:none}
+@media print{
+ html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+ body>*:not(#pa){display:none!important}
+ #pa{display:block!important}
+ .pcert{border:10px double #c28b00;padding:2rem 1.5rem;text-align:center;color:#2b2d42;background:#fffdf6;-webkit-print-color-adjust:exact;print-color-adjust:exact;page-break-inside:avoid}
+ .pcert h2{font-family:'Baloo Bhaijaan 2',Cairo,sans-serif;font-size:2.6rem;color:#c28b00;margin:0 0 .6rem}
+ .pcert .cn{font-family:'Baloo Bhaijaan 2',Cairo,sans-serif;font-size:2.8rem;color:#6c5ce7;margin:.5rem 0}
+ .pcert p{font-size:1.4rem;line-height:1.9;white-space:pre-wrap;margin:.4rem 0}
+ @page{size:A4 landscape;margin:12mm}
+}
 </style>
 </head>
 <body>
@@ -108,9 +118,10 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
  <div class="scene"><button class="env" id="env" aria-label="افتح الظرف"><i class="eb"></i><i class="el"></i><i class="ef"></i><i class="ep"></i><i class="es">⭐</i><i class="en" id="en"></i></button></div>
  <div class="card" id="card"><h2 id="hi"></h2><div class="msg" id="msg"></div><div class="end">أنت بطل وتستحق الفخر 🏆</div></div>
  <div class="cert" id="cert"><h2>شهادة تقدير</h2><p>تُمنح هذه الشهادة إلى البطل</p><div class="cn" id="cn"></div><p id="ct"></p></div>
- <div class="acts" id="acts"><button class="sun" id="print">🖨️ طباعة / حفظ PDF</button></div>
+ <div class="acts" id="acts"><button class="sun" id="print" type="button">🖨️ طباعة / حفظ PDF</button><div class="pdfnote" id="pdfnote">لحفظ PDF على الآيفون أو الآيباد: من نافذة الطباعة اضغط زر المشاركة ثم «حفظ في الملفات».</div></div>
 </div>
 <canvas id="fx"></canvas>
+<div id="pa" aria-hidden="true"></div>
 
 <script>
 /* ===== الواجهة: لا تعتمد على تحميل Firebase، فتعمل حتى لو تعذّر الاتصال ===== */
@@ -158,16 +169,20 @@ function floaters(){const cs=["#ff6b9d","#ffd166","#4dabf7","#2ec4b6","#a29bfe"]
  for(let i=0;i<16;i++){const s=document.createElement("div");s.className="fl sp";s.textContent=["⭐","✨","💛","❤️"][i%4];s.style.cssText=`left:${Math.random()*92}vw;top:${10+Math.random()*70}vh;animation-delay:${Math.random()*1.2}s`;document.body.appendChild(s);setTimeout(()=>s.remove(),3600)}}
 
 /* --- مشهد الظرف --- */
-let cur=null;
-function resetEnv(){["#card","#cert","#acts"].forEach(s=>$(s).classList.remove("show"));$("#env").classList.remove("open");$("#env").style.display="";$("#hint").style.display=""}
+let cur=null,tm=[];
+const later=(f,ms)=>tm.push(setTimeout(f,ms));
+function resetEnv(){tm.forEach(clearTimeout);tm=[];["#card","#cert","#acts"].forEach(s=>$(s).classList.remove("show"));$("#env").classList.remove("open");$("#env").style.display="";$("#hint").style.display=""}
 function openEnv(s,m){cur={s,m};$("#ov").classList.add("show");$("#ov").classList.toggle("calm",!motOn);document.body.style.overflow="hidden";$("#en").textContent=s.name;resetEnv();sfx.show()}
 $("#env").onclick=()=>{const b=$("#env");if(b.classList.contains("open"))return;audio();const {s,m}=cur;b.classList.add("open");$("#hint").style.display="none";sfx.open();
- setTimeout(()=>{b.style.display="none";$("#hi").textContent="يا "+s.name+" 🌟";$("#msg").textContent=(m.text||"").split("{الاسم}").join(s.name);$("#card").classList.add("show");sfx.win();if(motOn){confetti(110);floaters()}},1500);
- if(m.certOn)setTimeout(()=>{$("#cn").textContent=s.name;$("#ct").textContent=(m.certText||"").split("{الاسم}").join(s.name);$("#cert").classList.add("show")},2700);
- setTimeout(()=>$("#acts").classList.add("show"),m.certOn?3400:2300)};
+ later(()=>{b.style.display="none";$("#hi").textContent="يا "+s.name+" 🌟";$("#msg").textContent=(m.text||"").split("{الاسم}").join(s.name);$("#card").classList.add("show");sfx.win();if(motOn){confetti(110);floaters()}},1500);
+ if(m.certOn)later(()=>{$("#cn").textContent=s.name;$("#ct").textContent=(m.certText||"").split("{الاسم}").join(s.name);$("#cert").classList.add("show");later(()=>$("#acts").classList.add("show"),700)},2700)};
 $("#again").onclick=()=>{audio();resetEnv();sfx.show()};
-$("#back").onclick=()=>{$("#ov").classList.remove("show");document.body.style.overflow="";cur=null};
-$("#print").onclick=()=>{if(!$("#cert").classList.contains("show")){toast("لا توجد شهادة لهذه الرسالة");return}document.body.classList.add("printing");setTimeout(()=>{print();document.body.classList.remove("printing")},60)};
+$("#back").onclick=()=>{tm.forEach(clearTimeout);tm=[];$("#ov").classList.remove("show");document.body.style.overflow="";cur=null};
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+if(isIOS)$("#pdfnote").style.display="block";
+$("#print").onclick=()=>{if(!cur||!cur.m.certOn){toast("لا توجد شهادة لهذه الرسالة");return}
+ $("#pa").innerHTML='<div class="pcert"><h2>شهادة تقدير</h2><p>تُمنح هذه الشهادة إلى البطل</p><div class="cn">'+esc($("#cn").textContent)+'</div><p>'+esc($("#ct").textContent)+'</p></div>';
+ try{window.print()}catch(e){toast("افتح قائمة المشاركة في المتصفح ثم اختر «طباعة»")}};
 
 /* --- لوحة المعلمة --- */
 $("#login").onsubmit=async e=>{e.preventDefault();$("#lerr").textContent="";try{await signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value)}catch(err){$("#lerr").textContent=FB?"بيانات الدخول غير صحيحة":"لا يوجد اتصال بقاعدة البيانات، تأكدي من الإنترنت وحاولي لاحقًا"}};
